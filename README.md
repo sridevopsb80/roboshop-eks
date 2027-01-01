@@ -6,11 +6,11 @@ Needs:
 
 terraform.tfvars file with the following credentials.
 
-    ```bash
-    aws_access_key = "your-access-key"
-    aws_secret_key = "your-secret-key"
-    ssh_password = "ssh-password"
-    ```
+```bash
+aws_access_key = "your-access-key"
+aws_secret_key = "your-secret-key"
+ssh_password = "ssh-password"
+```
 Note:
 
 .gitignore ignores terraform.tfvars file.
