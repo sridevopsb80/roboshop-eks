@@ -58,7 +58,7 @@ resource "aws_security_group" "workstation" {
   }
 }
 
-# destroy eks cluster using remote exec provisioner
+# destroy eks cluster using remote exec provisioner during tf destroy
 resource "terraform_data" "cluster_destroy" {
   input = {
     host     = aws_instance.workstation.public_ip

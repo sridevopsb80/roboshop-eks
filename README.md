@@ -1,8 +1,10 @@
 # roboshop-eks
 
-This repo is used to create eksctl control node and eks managed nodes. This version uses aws credentials stored in terraform.tfvars to provide permissions. v2 will use IAM roles instead. 
+- This repo is used to create eksctl control node and eks managed nodes. 
+- This version uses aws credentials stored in terraform.tfvars to provide permissions. 
+- v2 will use IAM roles instead. 
 
-Needs:
+**Needs:**
 
 terraform.tfvars file with the following credentials.
 
@@ -16,7 +18,18 @@ Note:
 .gitignore ignores terraform.tfvars file.
 
 
-To create cluster:
+**`workstation.sh.tftpl`**
+
+After Terraform creates the workstation instance, this script
+- installs docker, 
+- installs eksctl, 
+- installs kubectl,
+- installs kubens, 
+- creates eks cluster.
+
+When `terraform destroy` command is issued, remote-exec provisioner defined in [main.tf](main.tf) will destroy the cluster. 
+
+To create cluster manually:
 ```bash
 eksctl create cluster --config-file=eksctl.yml
 ```
@@ -27,8 +40,12 @@ aws eks update-kubeconfig --name roboshop --region us-east-1
 ```
 k8 authentication and authorisation config -> ~/.kube/config
 
+Since kubens is installed in eks control node (workstation instance), use kubens command to set the default namespace.
+```
+kubens roboshop
+```
 
-To delete cluster:
+To delete cluster manually:
 ```bash
 eksctl delete cluster --config-file=eksctl.yml
 ```
