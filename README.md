@@ -31,7 +31,7 @@ When `terraform destroy` command is issued, remote-exec provisioner defined in [
 
 To create cluster manually:
 ```bash
-eksctl create cluster --config-file=eksctl.yml
+eksctl create cluster --config-file=eksctl.yaml
 ```
 Check ~/.kube/config file to check the config of the cluser. If needed, to update kube context in ~/.kube/config after cluster is created, use the below command:
 
@@ -47,5 +47,5 @@ kubens roboshop
 
 To delete cluster manually:
 ```bash
-eksctl delete cluster --config-file=eksctl.yml
+eksctl delete cluster --config-file=eksctl.yaml
 ```
